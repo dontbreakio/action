@@ -15,9 +15,9 @@ The action launches the suite through the DontBreak API, polls the run until it 
     secret: ${{ secrets.DONTBREAK_SECRET }}
 ```
 
-1. In DontBreak, go to **Automation → CI/CD Pipelines**, select the **GitHub Actions** tab, and click **Generate Credentials**. Copy the API key and secret immediately — they are shown only once.
+1. In DontBreak, open **More → CI/CD pipelines** in the sidebar, find the **GitHub Actions** card and click **Make a key**. Copy the API key and secret right away: they are shown only once. (Tokens from Settings → API tokens can't start runs; the API answers them with 403.)
 2. Store them as [repository secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets) named `DONTBREAK_API_KEY` and `DONTBREAK_SECRET`.
-3. The suite ID is the suite's UUID, visible in your browser's address bar when viewing the suite.
+3. The suite ID is the UUID of a DontBreak **group** (the app calls suites groups). The API starts groups, not single checks, so first put the checks you want to gate on into a group: **Groups** in the sidebar, then open the group and copy the UUID from the address bar.
 
 ## Inputs
 
@@ -70,6 +70,7 @@ The step succeeds as soon as the suite is launched (`status` output is `running`
 
 ```bash
 curl -H "Authorization: Bearer $DONTBREAK_API_KEY" \
+  -H "Accept: application/json" \
   https://app.dontbreak.io/api/results/run/{run-id}
 ```
 
@@ -100,8 +101,8 @@ curl -H "Authorization: Bearer $DONTBREAK_API_KEY" \
 
 ## Requirements
 
-- A DontBreak account with an active subscription (suite launches consume plan test runs).
-- The GitHub Actions integration enabled under **Automation → CI/CD Pipelines**.
+- A DontBreak account on a plan or its free trial (each check in the group uses one run per screen).
+- A GitHub Actions key made under **More → CI/CD pipelines**.
 
 ## License
 
