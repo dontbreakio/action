@@ -48,5 +48,5 @@ outputs:
   report-url:
     description: 'Link to the full DontBreak report for this run.'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'index.mjs'
